@@ -65,7 +65,7 @@ const base='https://cdn.jsdelivr.net/gh/sb2702/websr@v0.1.0/weights/websr/';
 async function getWeights(model){for(const url of ['/qsr-assets/'+model+'.bin',base+model+'.bin']){try{const r=await fetch(url);if(!r.ok)continue;const b=await r.arrayBuffer();if(b.byteLength>1000&&String.fromCharCode(...new Uint8Array(b,0,3))==='A4K')return b;}catch{}}throw Error('Neural weights could not be downloaded.');}
 async function getEngine(kind){const name=kind==='gpu'?'WebSR':'WebSRWebGL',file=kind==='gpu'?'websr.js':'websr-webgl.js',pkg=kind==='gpu'?'@websr/websr':'@websr/webgl';if(globalThis[name])return globalThis[name];for(const url of ['/qsr-assets/'+file,'https://cdn.jsdelivr.net/npm/'+pkg+'@0.1.0/dist/'+file]){try{await new Promise((resolve,reject)=>{const el=document.createElement('script');const timeout=setTimeout(()=>{el.remove();reject(Error('Download timed out'));},10000);el.onload=()=>{clearTimeout(timeout);resolve();};el.onerror=()=>{clearTimeout(timeout);el.remove();reject(Error('Download failed'));};el.src=url;document.head.append(el);});if(globalThis[name])return globalThis[name];}catch{}}throw Error(name+' library could not load.');}
 const setStatus=message=>status.textContent=message;
-function refreshButtons(){start.disabled=active||initializing||busy;start.textContent=pendingAI?'AI queued':'Enable AI';stop.disabled=!active&&!initializing;}
+function refreshButtons(){start.disabled=active||initializing||busy;start.textContent=pendingAI?'AI queued':'Enable AI';stop.disabled=!active&&!initializing&&!pendingAI;}
 function reset(message='AI disabled. Original playback is unaffected.'){
  generation++; active=false; initializing=false;
  if(callback!==null){if(video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(callback);else cancelAnimationFrame(callback);callback=null;}
@@ -91,7 +91,7 @@ async function paint(g,force=false){
  finally{busy=false;done();refreshButtons();if(g===generation)schedule(g);}
 }
 $('file').addEventListener('change',()=>{stopStream();tellStream('Local video selected.');reset('Loading local video…');const file=$('file').files[0];if(!file){video.removeAttribute('src');video.load();return;}objectURL=URL.createObjectURL(file);video.src=objectURL;});
-video.addEventListener('loadedmetadata',()=>{$('source').textContent=video.videoWidth+' × '+video.videoHeight;refreshButtons();setStatus('Ready. Enable AI to compare.');if(pendingAI){pendingAI=false;start.click();}});
+video.addEventListener('loadedmetadata',()=>{$('source').textContent=video.videoWidth+' × '+video.videoHeight;refreshButtons();setStatus('Ready. Enable AI to compare.');if(pendingAI){pendingAI=false;refreshButtons();start.click();}});
 video.addEventListener('error',()=>{if(switching)return;if(streamActive)failStream(streamGeneration,'Video playback failed.');else if(video.currentSrc)reset('Video could not be decoded. Try an MP4 or WebM supported by your browser.');});
 video.addEventListener('play',()=>{clock=performance.now();frames=0;schedule(generation);});
 video.addEventListener('seeked',()=>paint(generation,true));
