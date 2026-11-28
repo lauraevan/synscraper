@@ -5,14 +5,14 @@
 *{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#f2f2f5;font:15px system-ui,sans-serif}main{max-width:1300px;margin:auto;padding:32px 20px}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:10px 0}p{color:#a1a1ac;line-height:1.5}.eyebrow{font-size:12px;letter-spacing:.15em;color:#9eaaf9}.toolbar,.metrics{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0;align-items:center}button,select,input::file-selector-button{background:#202026;color:#fff;border:1px solid #3a3a45;padding:10px 14px;border-radius:9px;font:inherit}button:disabled{opacity:.5}button.primary{background:#dce0ff;color:#16172b} .panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:#141418;border:1px solid #29292f;border-radius:14px;overflow:hidden}.label{padding:12px 16px;font-weight:600}.screen{background:#000;aspect-ratio:16/9;display:grid;place-items:center;position:relative}video,canvas{display:block;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0;max-height:100%}.screen canvas[hidden]{display:none}.metrics>div{flex:1;min-width:130px;background:#151519;padding:16px;border-radius:10px}.metrics small{display:block;color:#aaa;margin-bottom:8px}.metrics strong{font-size:20px}.warning{color:#e8c18b}a{color:#b5c1ff}@media(max-width:650px){.panes{grid-template-columns:1fr}}
 input:not([type=file]){background:#1b1b21;color:#fff;border:1px solid #383842;padding:10px;border-radius:8px;font:inherit;min-width:0;width:100%}.catalog{padding:18px;margin:20px 0}.catalog h2{margin:0 0 6px;font-size:20px}.catalog p{margin:6px 0}.fields{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin:15px 0}.fields label,details label{display:grid;gap:6px;color:#b9b9c3;font-size:13px}.fields select{width:100%}.catalog details{margin-top:14px}.catalog details input{max-width:650px;margin:8px 0}.catalog [hidden]{display:none}.catalog .toolbar{margin:12px 0}.catalog summary{cursor:pointer;color:#b5c1ff}@media(max-width:650px){.fields{grid-template-columns:1fr 1fr}}</style></head>
 <body><main><div class="eyebrow">EVAN PLAYER / EXPERIMENTAL</div><h1>Quantum Super Resolution</h1><p>Real neural video upscaling on your GPU. Play an authorized movie or TV stream from Synscraper, or select a local video. Upscaling runs locally; the model and library are downloaded from public CDNs.</p>
-<section class="panel catalog"><h2>Iron Man (2008)</h2><p>Default movie · TMDB 1726. Playback requires an authorized, compatible stream from your configured provider.</p><div class="toolbar"><button type="button" class="primary" id="ironMovie">Load Iron Man</button><button type="button" id="demoMovie">Play fallback test clip</button></div><p id="streamStatus" role="status" aria-live="polite">Preparing default movie…</p><details><summary>Find another movie or TV show</summary><h2>Watch a movie or TV show</h2><p>Enter a TMDB ID for content you are authorized to play. <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">Find a TMDB ID</a></p><form id="watchForm"><div class="fields"><label>Type<select id="mediaType"><option value="movie">Movie</option><option value="tv">TV show</option></select></label><label>TMDB ID<input id="tmdbId" type="text" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="TMDB ID" value="1726" required></label><label id="seasonField" hidden>Season<input id="season" type="number" min="1" max="99" value="1" required></label><label id="episodeField" hidden>Episode<input id="episode" type="number" min="1" max="9999" value="1" required></label></div><div class="toolbar"><button type="submit" class="primary" id="watch">Find stream</button><button type="button" id="cancelStream" disabled>Stop stream</button><label id="sourceField" hidden>Source <select id="sourceChoice" aria-label="Stream source"></select></label></div><details><summary>Scraper settings</summary><label>Synscraper origin<input id="scraperOrigin" type="url" value="" required></label><p>Server must support Civy's stream API and cross-origin media access. DRM-protected streams are not supported.</p></details></form></details></section><div class="toolbar"><input id="file" type="file" accept="video/*" aria-label="Choose local video"><label>Model <select id="model"><option value="cnn-xs">Performance CNN</option><option value="cnn-s" selected>Balanced CNN</option><option value="cnn-m">Quality CNN</option></select></label><label>Output <select id="size"><option value="2160">Up to 4K</option><option value="1440">Up to 1440p</option><option value="1080">Up to 1080p</option></select></label><button id="start" class="primary" disabled>Enable AI</button><button id="stop" disabled>Disable AI</button></div>
+<section class="panel catalog"><h2>Iron Man (2008)</h2><p>Default movie · TMDB 1726. Playback requires an authorized, compatible stream from your configured provider.</p><div class="toolbar"><button type="button" class="primary" id="ironMovie">Load Iron Man</button><button type="button" id="demoMovie">Play fallback test clip</button></div><p id="streamStatus" role="status" aria-live="polite">Preparing default movie…</p><details><summary>Find another movie or TV show</summary><h2>Watch a movie or TV show</h2><p>Enter a TMDB ID for content you are authorized to play. <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">Find a TMDB ID</a></p><form id="watchForm"><div class="fields"><label>Type<select id="mediaType"><option value="movie">Movie</option><option value="tv">TV show</option></select></label><label>TMDB ID<input id="tmdbId" type="text" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="TMDB ID" value="1726" required></label><label id="seasonField" hidden>Season<input id="season" type="number" min="1" max="99" value="1" required></label><label id="episodeField" hidden>Episode<input id="episode" type="number" min="1" max="9999" value="1" required></label></div><div class="toolbar"><button type="submit" class="primary" id="watch">Find stream</button><button type="button" id="cancelStream" disabled>Stop stream</button><label id="sourceField" hidden>Source <select id="sourceChoice" aria-label="Stream source"></select></label></div><details><summary>Scraper settings</summary><label>Synscraper origin<input id="scraperOrigin" type="url" value="" required></label><p>Server must support Civy's stream API and cross-origin media access. DRM-protected streams are not supported.</p></details></form></details></section><div class="toolbar"><input id="file" type="file" accept="video/*" aria-label="Choose local video"><label>Model <select id="model"><option value="cnn-xs">Performance CNN</option><option value="cnn-s" selected>Balanced CNN</option><option value="cnn-m">Quality CNN</option></select></label><label>Output <select id="size"><option value="2160">Up to 4K</option><option value="1440">Up to 1440p</option><option value="1080">Up to 1080p</option></select></label><button id="start" class="primary">Enable AI</button><button id="stop" disabled>Disable AI</button></div>
 <div class="panes"><section class="panel"><div class="label">Original · playback controls</div><div class="screen"><video id="video" crossorigin="anonymous" controls playsinline preload="metadata"></video></div></section><section class="panel"><div class="label">AI enhanced</div><div class="screen" id="output"><canvas id="canvas" hidden></canvas><p id="placeholder">AI output appears here</p></div></section></div>
 <div class="metrics"><div><small>Source</small><strong id="source">—</strong></div><div><small>AI output</small><strong id="resolution">—</strong></div><div><small>Rendered frames / second</small><strong id="fps">—</strong></div><div><small>Frame processing time</small><strong id="latency">—</strong></div></div>
 <p id="status" role="status" aria-live="polite">Choose a video to begin.</p><p class="warning">Experimental: AI detail is estimated, not native 4K. 720p is doubled then resampled at the selected output size. The model can miss frames on slower GPUs. Original audio and playback remain available.</p><p>Engine: <a href="https://github.com/sb2702/websr">WebSR</a> (MIT), v0.1.0. No paid AI inference.</p></main>
 <script type="module">
 const $=id=>document.getElementById(id);
 const video=$('video'), start=$('start'), stop=$('stop'), status=$('status');
-let canvas=$('canvas'), generation=0, active=false, callback=null, objectURL=null, device=null, engine=null, busy=false, clock=0, frames=0, lastPaint=0, initializing=false, draining=Promise.resolve();
+let pendingAI=false,backendName="",canvas=$('canvas'), generation=0, active=false, callback=null, objectURL=null, device=null, engine=null, busy=false, clock=0, frames=0, lastPaint=0, initializing=false, draining=Promise.resolve();
 let streamGeneration=0,streamAbort=null,hls=null,streams=[],streamIndex=-1,streamBase='',switching=false,streamActive=false,attempted=new Set();
 const streamStatus=$('streamStatus'),sourceChoice=$('sourceChoice');
 const tellStream=msg=>streamStatus.textContent=msg;
@@ -62,12 +62,14 @@ $('cancelStream').addEventListener('click',()=>{stopStream();reset('Stream stopp
 sourceChoice.addEventListener('change',()=>{if(streamActive){attempted.clear();attachStream(streamGeneration,Number(sourceChoice.value));}});
 video.addEventListener('loadedmetadata',()=>{if(streamActive)tellStream('Stream ready. Play the video and enable AI.');});
 const base='https://cdn.jsdelivr.net/gh/sb2702/websr@v0.1.0/weights/websr/';
+async function getWeights(model){for(const url of ['/qsr-assets/'+model+'.bin',base+model+'.bin']){try{const r=await fetch(url);if(!r.ok)continue;const b=await r.arrayBuffer();if(b.byteLength>1000&&String.fromCharCode(...new Uint8Array(b,0,3))==='A4K')return b;}catch{}}throw Error('Neural weights could not be downloaded.');}
+async function getEngine(kind){const name=kind==='gpu'?'WebSR':'WebSRWebGL',file=kind==='gpu'?'websr.js':'websr-webgl.js',pkg=kind==='gpu'?'@websr/websr':'@websr/webgl';if(globalThis[name])return globalThis[name];for(const url of ['/qsr-assets/'+file,'https://cdn.jsdelivr.net/npm/'+pkg+'@0.1.0/dist/'+file]){try{await new Promise((resolve,reject)=>{const el=document.createElement('script');const timeout=setTimeout(()=>{el.remove();reject(Error('Download timed out'));},10000);el.onload=()=>{clearTimeout(timeout);resolve();};el.onerror=()=>{clearTimeout(timeout);el.remove();reject(Error('Download failed'));};el.src=url;document.head.append(el);});if(globalThis[name])return globalThis[name];}catch{}}throw Error(name+' library could not load.');}
 const setStatus=message=>status.textContent=message;
-function refreshButtons(){start.disabled=!video.videoWidth||active||initializing||busy||!navigator.gpu;stop.disabled=!active&&!initializing;}
+function refreshButtons(){start.disabled=active||initializing||busy;start.textContent=pendingAI?'AI queued':'Enable AI';stop.disabled=!active&&!initializing;}
 function reset(message='AI disabled. Original playback is unaffected.'){
  generation++; active=false; initializing=false;
  if(callback!==null){if(video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(callback);else cancelAnimationFrame(callback);callback=null;}
- const oldDevice=device;device=null;engine=null;if(oldDevice)draining=draining.catch(()=>{}).then(()=>oldDevice.destroy());
+ const oldDevice=device,oldEngine=engine;device=null;engine=null;if(oldEngine)draining=draining.catch(()=>{}).then(()=>{try{oldEngine.destroy();}catch{if(oldDevice)oldDevice.destroy();}});
  canvas.hidden=true;$('placeholder').hidden=false;$('resolution').textContent=$('fps').textContent=$('latency').textContent='—';
  setStatus(message);refreshButtons();
 }
@@ -80,7 +82,7 @@ async function paint(g,force=false){
  if(!force&&!video.requestVideoFrameCallback&&video.currentTime===lastPaint){schedule(g);return;}
  busy=true;const localEngine=engine,localDevice=device,localCanvas=canvas,t=performance.now();lastPaint=video.currentTime;
  let done;draining=new Promise(resolve=>{done=resolve;});
- try{await localEngine.render(video);await localDevice.queue.onSubmittedWorkDone();
+ try{await localEngine.render(video);if(localDevice)await localDevice.queue.onSubmittedWorkDone();
  if(g!==generation)return;
  localCanvas.hidden=false;$('placeholder').hidden=true;$('resolution').textContent=localCanvas.width+' × '+localCanvas.height;
  $('latency').textContent=(performance.now()-t).toFixed(1)+' ms';
@@ -89,35 +91,31 @@ async function paint(g,force=false){
  finally{busy=false;done();refreshButtons();if(g===generation)schedule(g);}
 }
 $('file').addEventListener('change',()=>{stopStream();tellStream('Local video selected.');reset('Loading local video…');const file=$('file').files[0];if(!file){video.removeAttribute('src');video.load();return;}objectURL=URL.createObjectURL(file);video.src=objectURL;});
-video.addEventListener('loadedmetadata',()=>{$('source').textContent=video.videoWidth+' × '+video.videoHeight;refreshButtons();setStatus(navigator.gpu?'Ready. Enable AI to compare.':'WebGPU is unavailable. Original playback still works.');});
+video.addEventListener('loadedmetadata',()=>{$('source').textContent=video.videoWidth+' × '+video.videoHeight;refreshButtons();setStatus('Ready. Enable AI to compare.');if(pendingAI){pendingAI=false;start.click();}});
 video.addEventListener('error',()=>{if(switching)return;if(streamActive)failStream(streamGeneration,'Video playback failed.');else if(video.currentSrc)reset('Video could not be decoded. Try an MP4 or WebM supported by your browser.');});
 video.addEventListener('play',()=>{clock=performance.now();frames=0;schedule(generation);});
 video.addEventListener('seeked',()=>paint(generation,true));
 video.addEventListener('loadeddata',()=>paint(generation,true));
-video.addEventListener('resize',()=>{if(active||initializing)reset('Video dimensions changed. Re-enable AI to continue.');$('source').textContent=video.videoWidth+' × '+video.videoHeight;});
+video.addEventListener('resize',()=>{$('source').textContent=video.videoWidth+' × '+video.videoHeight;refreshButtons();});
 for(const id of ['model','size'])$(id).addEventListener('change',()=>{if(active||initializing)reset('Settings changed. Enable AI to apply.');});
-stop.addEventListener('click',()=>reset());
+stop.addEventListener('click',()=>{pendingAI=false;reset();});
 start.addEventListener('click',async()=>{
- if(!navigator.gpu||!video.videoWidth||active||initializing||busy)return;
+ if(active||initializing||busy)return;if(!video.videoWidth){pendingAI=true;setStatus('AI queued. Waiting for a decoded video; press play or select a local clip.');refreshButtons();return;}pendingAI=false;
  const g=++generation;initializing=true;refreshButtons();setStatus('Downloading neural model and preparing GPU…');
  let gpu=null;
  try{
- const model=$('model').value, cap=Number($('size').value), w=video.videoWidth,h=video.videoHeight;
- const scale=Math.min((cap*16/9)/w,cap/h);if(scale<=1)throw Error('Source already meets the selected output size.');
+ let model=$('model').value;const cap=Number($('size').value), w=video.videoWidth,h=video.videoHeight;
+ const scale=Math.min((cap*16/9)/w,cap/h);if(scale<=0)throw Error('Video dimensions unavailable.');
  const width=Math.max(2,Math.round(w*scale/2)*2),height=Math.max(2,Math.round(h*scale/2)*2);
- const [module,response]=await Promise.all([import('https://esm.sh/@websr/websr@0.1.0'),fetch(base+model+'.bin')]);
- if(!response.ok)throw Error('Model download returned HTTP '+response.status);
- const WebSR=module.default?.default||module.default||module.WebSR;
- const weights=WebSR.parseBinaryWeights(await response.arrayBuffer());
- if(g!==generation)return;
- await draining; if(g!==generation)return;
- gpu=await WebSR.initWebGPU();if(!gpu)throw Error('No compatible WebGPU device.');
- if(g!==generation){gpu.destroy();return;}
- const target=freshCanvas();
- engine=new WebSR({network_name:'websr/'+model,weights,gpu,canvas:target,outputResolution:{width,height}});
- device=gpu;gpu=null;active=true;initializing=false;clock=performance.now();frames=0;lastPaint=-1;
- device.lost.then(info=>{if(g===generation)reset('GPU device lost: '+info.message);});
- refreshButtons();setStatus('AI enabled. Play the original video to compare.');
+ const mobile=/iPhone|iPad|Android/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+ await draining;if(g!==generation)return;
+ let target,instance,reason='';
+ if(navigator.gpu){try{const WebSR=await getEngine('gpu');gpu=await WebSR.initWebGPU();if(!gpu)throw Error('No WebGPU adapter');const weights=WebSR.parseBinaryWeights(await getWeights(model));if(g!==generation){gpu.destroy();return;}target=freshCanvas();instance=new WebSR({network_name:'websr/'+model,weights,gpu,canvas:target,outputResolution:{width,height},tier:{tier:mobile?0:2,isMobile:mobile}});backendName='WebGPU';}catch(e){reason=e.message||String(e);if(gpu){gpu.destroy();gpu=null;}}}
+ if(!instance){setStatus('Trying WebGL2 neural fallback…');const GL=await getEngine('gl');target=freshCanvas();const gl=GL.initWebGL(target);if(!gl)throw Error('Neither WebGPU nor WebGL2 with float render targets is available. '+reason);if(!GL.supportsNetwork('websr/'+model,gl))model='cnn-s';const weights=GL.parseBinaryWeights(await getWeights(model));if(g!==generation)return;instance=new GL({network_name:'websr/'+model,weights,gl,canvas:target,outputResolution:{width,height},tier:{tier:mobile?0:1,isMobile:mobile}});backendName='WebGL2';}
+ if(g!==generation){instance.destroy();return;}
+ engine=instance;device=gpu;gpu=null;active=true;initializing=false;clock=performance.now();frames=0;lastPaint=-1;
+ if(device)device.lost.then(info=>{if(g===generation)reset('GPU device lost: '+info.message+' — retry Performance mode or reduce output size.');});
+ refreshButtons();setStatus('AI enabled · '+backendName+' · '+model+'. Play the original video to compare.');
  if(video.readyState>=2)paint(g,true);else schedule(g);
  }catch(err){if(gpu)gpu.destroy();if(g===generation)reset('Could not enable AI: '+(err.message||err));}
 });
@@ -135,5 +133,5 @@ function loadIronMan(){defaultRequest=true;$('mediaType').value='movie';syncFiel
 $('ironMovie').addEventListener('click',loadIronMan);
 $('watch').addEventListener('click',()=>{defaultRequest=false;});
 loadIronMan();
-if(!navigator.gpu)setStatus('WebGPU unavailable. Use a compatible browser over HTTPS or localhost.');
+if(!navigator.gpu)setStatus('WebGPU unavailable. Neural WebGL2 fallback will be tried when you enable AI.');
 </script></body></html>
