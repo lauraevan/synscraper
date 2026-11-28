@@ -22,7 +22,7 @@ TMDB_TOKEN = os.environ.get("TMDB_TOKEN", "").strip()
 TMDB_API_KEY = os.environ.get("TMDB_API_KEY", "68e094699525b18a70bab2f86b1fa706").strip()
 TMDB_BASE = "https://api.themoviedb.org/3"
 UA = scraper.USER_AGENT
-SYNSCRAPER_FALLBACK_ORIGIN = os.environ.get("SYNSCRAPER_FALLBACK_ORIGIN", "https://synscraper-tffk.vercel.app").strip().rstrip("/")
+SYNSCRAPER_FALLBACK_ORIGIN = os.environ.get("SYNSCRAPER_FALLBACK_ORIGIN", "").strip().rstrip("/")
 PUBLIC_API_PREFIX = (os.environ.get("PUBLIC_API_PREFIX", "/api").strip() or "/api").rstrip("/")
 if not PUBLIC_API_PREFIX.startswith("/"):
     PUBLIC_API_PREFIX = "/" + PUBLIC_API_PREFIX
